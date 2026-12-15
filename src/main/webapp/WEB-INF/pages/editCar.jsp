@@ -41,7 +41,7 @@
                     </c:forEach>
                 </select>
                 <div class="invalid-feedback">
-                    Please select an owner.
+                    Please  select an owner.
                 </div>
             </div>
         </div>
