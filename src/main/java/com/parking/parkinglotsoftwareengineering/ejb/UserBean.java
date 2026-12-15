@@ -79,4 +79,31 @@ public class UserBean {
                 .getResultList();
         return usernames;
     }
+
+    public UserDto findById(Long userId) {
+        LOG.info("findById");
+        User user = entityManager.find(User.class, userId);
+        return new UserDto(user.getId(), user.getUsername(), user.getEmail());
+    }
+
+    public void updateUser(Long userId, String username, String email, String password) {
+        LOG.info("updateUser");
+        User user = entityManager.find(User.class, userId);
+        String oldUsername = user.getUsername();
+
+        user.setUsername(username);
+        user.setEmail(email);
+        if (password != null && !password.isEmpty()) {
+            user.setPassword(passwordBean.convertToSha256(password));
+        }
+
+        // the usergroups table links groups to the USERNAME, so keep it in sync
+        if (!oldUsername.equals(username)) {
+            entityManager
+                    .createQuery("UPDATE UserGroup g SET g.username = :newUsername WHERE g.username = :oldUsername")
+                    .setParameter("newUsername", username)
+                    .setParameter("oldUsername", oldUsername)
+                    .executeUpdate();
+        }
+    }
 }

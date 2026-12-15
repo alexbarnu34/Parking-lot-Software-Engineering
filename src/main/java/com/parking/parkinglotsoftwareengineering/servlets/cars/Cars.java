@@ -1,4 +1,4 @@
-package com.parking.parkinglotsoftwareengineering.servlets;
+package com.parking.parkinglotsoftwareengineering.servlets.cars;
 
 import com.parking.parkinglotsoftwareengineering.common.CarDto;
 import com.parking.parkinglotsoftwareengineering.ejb.CarsBean;
@@ -26,8 +26,8 @@ public class Cars extends HttpServlet {
             ServletException, IOException {
         List<CarDto> cars = carsBean.findAllCars();
         request.setAttribute("cars", cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request,response);
+        request.setAttribute("numberOfFreeParkingSpots", 10 - carsBean.countCars());
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request,response);
     }
 
 

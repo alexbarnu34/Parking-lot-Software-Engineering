@@ -1,5 +1,6 @@
-package com.parking.parkinglotsoftwareengineering.servlets;
+package com.parking.parkinglotsoftwareengineering.servlets.cars;
 
+import com.parking.parkinglotsoftwareengineering.common.CarDto;
 import com.parking.parkinglotsoftwareengineering.common.UserDto;
 import com.parking.parkinglotsoftwareengineering.ejb.CarsBean;
 import com.parking.parkinglotsoftwareengineering.ejb.UserBean;
@@ -15,10 +16,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
-@WebServlet(name = "AddCar", value = "/AddCar")
-public class AddCar extends HttpServlet {
+@WebServlet(name = "EditCar", value = "/EditCar")
+public class EditCar extends HttpServlet {
+
     @Inject
     UserBean usersBean;
 
@@ -28,9 +29,15 @@ public class AddCar extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        List<UserDto> users = usersBean.findAllUsers();
+        List<UserDto> users;
+        users = usersBean.findAllUsers();
         request.setAttribute("users", users);
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request, response);
+
+        Long carId = Long.parseLong(request.getParameter("id"));
+        CarDto car = carsBean.findById(carId);
+        request.setAttribute("car", car);
+
+        request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request, response);
     }
 
     @Override
@@ -39,11 +46,10 @@ public class AddCar extends HttpServlet {
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
         Long userId = Long.parseLong(request.getParameter("owner_id"));
+        Long carId = Long.parseLong(request.getParameter("car_id"));
 
-        carsBean.createCar(licensePlate, parkingSpot, userId);
+        carsBean.updateCar(carId, licensePlate, parkingSpot, userId);
 
         response.sendRedirect(request.getContextPath() + "/Cars");
     }
-
 }
-

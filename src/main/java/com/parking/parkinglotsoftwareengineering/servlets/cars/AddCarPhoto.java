@@ -1,4 +1,4 @@
-package com.parking.parkinglotsoftwareengineering.servlets;
+package com.parking.parkinglotsoftwareengineering.servlets.cars;
 
 import com.parking.parkinglotsoftwareengineering.common.CarDto;
 import com.parking.parkinglotsoftwareengineering.ejb.CarsBean;
@@ -14,7 +14,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
 import java.io.IOException;
-import java.io.InputStream;
 
 @MultipartConfig
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
@@ -31,7 +30,7 @@ public class AddCarPhoto extends HttpServlet {
         CarDto car = carsBean.findById(carId);
         request.setAttribute("car", car);
 
-        request.getRequestDispatcher("/WEB-INF/pages/addCarPhoto.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/addCarPhoto.jsp").forward(request, response);
     }
 
     @Override

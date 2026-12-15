@@ -5,12 +5,3 @@
  <h1> Welcome to the Parking Lot </h1>
 </t:pageTemplate>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>JSP - Hello World</title>
-</head>
-<body>
-
-</body>
-</html>

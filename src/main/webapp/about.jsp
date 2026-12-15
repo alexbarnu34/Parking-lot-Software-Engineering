@@ -5,12 +5,3 @@
  <h1> About Parking Lot </h1>
 </t:pageTemplate>
 
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Title</title>
-  </head>
-  <body>
-  
-  </body>
-</html>
